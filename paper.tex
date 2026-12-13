@@ -10,7 +10,7 @@
 \title{\bfseries\color{ink} A determinant transform for graceful trees and the degrees at the extreme labels}
 \author{Akram Younso\\ \small Project director and contact person\\
 \small\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}}
-\date{13 December 2026}
+\date{14 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -24,6 +24,8 @@ The determinant below tests the length condition in one basis and the tree
 condition in another. There is a free parameter for every rank. In the
 second basis we can require every edge of any given matching. Section 3
 specifies the additional nonvanishing needed to solve the Graceful Tree Conjecture (GTC).
+
+Li \cite{li} compares the unsigned number on the ranks with a count of rainbow maps. Our fixed-shape formula keeps every incidence of a named tree until Fourier inversion. The signed polynomial in Section 4 sums across shapes, so cancellation is possible even within a single degree profile. The determinant in (5) uses the usual reduced incidence expansion, with a different restriction on each column. The specific extra step in (1) is to impose a matching by reciprocal choices in a change of basis. See \cite{gallian} for broader context.
 
 \section{The change of basis}
 
@@ -87,7 +89,7 @@ one. Thus multiplying each row of $K_R$ by $1-\lambda_i\lambda_j$
 gives determinant $\tau(R)\det A$. Indeed the corresponding row of
 the product of the full incidence matrix with $A$ is the row difference,
 with zero first coordinate. Adjoining row zero of $A$ at the top
-produces the stated determinant.
+produces the stated determinant. Explicitly let $D$ have first row $e_0$ and remaining rows $e_j-e_i$. Expansion along the first row gives $\det D=\tau(R)$. The first column of $DA$ is $(1,0,\ldots,0)^t$, so expansion along it gives exactly the minor of coefficient differences. Hence that minor has determinant $\det D\det A$.
 
 We have
 \[
@@ -205,7 +207,7 @@ fails. For example, on the four-vertex path the four graceful orders
 in path order are $0312,2130,1203,3021$. With the edges oriented and
 listed along the path the products of vertex sign and signed length
 sign cancel in pairs. The zero frequency is their sum times a nonzero
-constant. The square sum retains all frequencies.
+constant. The square sum retains all frequencies. One sufficient test is to partition assignments at a chosen frequency by $S(k)$, sum $B_k$ in each class and find a class with nonzero permutation sign whose absolute class sum exceeds the sum of the absolute values of all other contributing classes. This follows by the reverse triangle inequality. The identity gives no reason for such dominance for arbitrary $T$.
 
 \section{A signed degree formula}
 
@@ -232,8 +234,7 @@ If $\sum_{i=0}^m x_i z^i=x_0\prod_{a=1}^m(1+r_a z)$, then
 To see this, first set $x_0=1$, and denote the coefficient polynomial
 by $X(z)$. With row zero restored in (5), a vector of coefficients
 of $Y(z)$ annihilates all columns exactly when
-$Y(z)X(1/z)=Y(1/z)X(z)$, by subtracting coefficients at opposite
-powers. If $r_a r_b=1$, write $X=H(1+(r_a+r_b)z+z^2)$.
+$Y(z)X(1/z)=Y(1/z)X(z)$, by subtracting coefficients at opposite powers. In fact for $Y=\sum y_i z^i$ the coefficient at $d$ minus that at $-d$ in $Y(z)X(1/z)$ is $\sum_i y_i(x_{i-d}-x_{i+d})$. All exponents lie between $-m$ and $m$. Thus these are precisely the column tests, and vanishing says the Laurent polynomial is invariant under inversion. If $r_a r_b=1$, write $X=H(1+(r_a+r_b)z+z^2)$.
 Both $Y=X$ and $Y=zH$ satisfy the identity, and they are independent.
 The determinant vanishes. The indicated factors have total degree
 $m-1$ in each $r_a$, which bounds the degree in that parameter because
@@ -289,10 +290,14 @@ For instance, on five ranks the polynomial modulo two is $(a+b)^2(1+a+b)$. The c
 \section{Checks}
 The accompanying program uses prime-field arithmetic. It checks (1) on 57,501 simple edge sets through order seven, 54,595 tests of trees with reciprocal parameters and 1,152 additional lists through order 25. For the inverse it tests 1,086 functions and compares the Fourier count with direct enumeration on the seven shapes of orders two through five, with 90 graceful bijections in total. The two conjugate evaluations use inverse primitive roots and the direct counts are smaller than the modulus. These are modular consistency checks.
 For (8) the checker sums integer signs by the two degrees over all 4,995 graceful trees on ranks through order nine and compares every coefficient with the product expansion. It also checks the determinant specialization at six inputs for each order through 28.
+\paragraph{Source and verification.} The \href{https://github.com/Aky-lab/graceful-tree-transform/releases/tag/v1.1}{versioned release} contains the TeX source, PDF and local checks with reproduction instructions. These checks cover only the stated parts of the argument.
+
 \begin{thebibliography}{9}
 \bibitem{anick} D. Anick, \emph{Counting graceful labelings of trees: A theoretical and empirical study}, \href{https://doi.org/10.1016/j.dam.2015.05.031}{Discrete Applied Mathematics 198 (2016), 65--81}.
 \bibitem{gw} E. K. Gnang and I. Wass, \emph{Growing Graceful and Harmonious Trees}, \href{https://arxiv.org/abs/1808.05551}{arXiv:1808.05551}.
 \bibitem{ranked} A. Younso (project director), \emph{A ranked-degree obstruction to graceful leaf insertion}, \href{https://hexagonmath.org/2612.01473}{Hexagon 2612.01473}, 2026.
+\bibitem{li} S. Li, \emph{Rainbow maps and the number of graceful labelings of trees}, \href{https://arxiv.org/abs/2610.34877}{arXiv:2610.34877} (2026).
+\bibitem{gallian} J. A. Gallian, \href{https://doi.org/10.37236/27}{\emph{A Dynamic Survey of Graph Labeling}}, Electronic Journal of Combinatorics, DS6.
 \end{thebibliography}
 
 \paragraph{Contributions and research support.}
