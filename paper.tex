@@ -1,0 +1,301 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{ink}{HTML}{135863}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Akram Younso (project director and contact)}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{\bfseries\color{ink} A determinant transform for graceful trees and the degrees at the extreme labels}
+\author{Akram Younso\\ \small Project director and contact person\\
+\small\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A change of basis at the two ends of each edge converts the determinant testing distinct lengths into a reduced incidence determinant times an explicit product. At roots of unity this gives a sum of squares counting graceful bijections of any specified tree. Only auxiliary spanning trees containing a fixed matching occur. A second determinant gives a signed degree enumerator. We evaluate its two extreme variables explicitly and deduce the parity of every joint degree count at the minimum and maximum ranks. The formulas do not establish nonvanishing for every tree.
+\end{abstract}
+
+\section*{Two counting problems}
+A graceful order labels the vertices of a tree bijectively by $0,\ldots,m$ so that the absolute edge differences exhaust $1,\ldots,m$. One can count orders of a fixed tree with named vertices, or count trees whose vertices are the ranks themselves. These counts have different symmetries. Anick \cite{anick} studies the unsigned counts by enumerating edge choices and selecting trees. Gnang and Wass \cite{gw} give symbolic constructions for enumerating graphs with prescribed induced edge labels, including determinant methods for graceful trees. Our question is how a change of basis restricts the trees that contribute to a count for one fixed shape. We make no claim of a faster enumeration algorithm. Here we retain the signs of both incidence and length determinants. We use ordinary determinant expansion and character orthogonality. Our main identities are the tree support formula (1), the count (4) and the extreme-degree specialization (8).
+We ask for a graceful order of a \textbf{prescribed} tree $T$ on $n=m+1\ge2$ vertices.
+The determinant below tests the length condition in one basis and the tree
+condition in another. There is a free parameter for every rank. In the
+second basis we can require every edge of any given matching. Section 3
+specifies the additional nonvanishing needed to solve the Graceful Tree Conjecture (GTC).
+
+\section{The change of basis}
+
+Use the ranks $0,\ldots,m$. Work over the complex numbers or with
+indeterminates. Give pairs an order and an orientation. The row of an
+oriented pair $a,b$ is the signed unit vector
+$C(a,b)_d=[b-a=d]-[a-b=d]$, $1\le d\le m$.
+For a list $R$ of $m$ pairs, $w(R)=\det C_R$ is zero unless every length
+is used once, in which case it is $1$ or $-1$.
+
+Choose distinct $\lambda_0,\ldots,\lambda_m$, allowing zero. Put
+
+\[
+M_i(z)=\prod_{j\ne i}(1-\lambda_j z)=\sum_{a=0}^m M_{ia}z^a,
+\qquad \Delta(\lambda)=\prod_{i<j}(\lambda_j-\lambda_i).
+\]
+
+Apply $M$ separately at the two ends of each row. This gives
+$K(i,j)_d=\sum_{a,b}M_{ia}M_{jb}C(a,b)_d$.
+Let $\tau(R)$ be the determinant of the incidence matrix with rows
+$e_j-e_i$ in list order and the column of vertex zero removed. It is zero
+off trees and $\pm1$ on trees, by dependence around a cycle and elimination
+of leaves on a tree.
+
+\textbf{Transform theorem.} For every ordered oriented list of $m$ edges,
+
+\[
+\det K_R=\tau(R)\Delta(\lambda)
+   \prod_{\{i,j\}\notin E(R),\ i<j}(1-\lambda_i\lambda_j). \tag{1}
+\]
+
+In particular the support at generic parameters is \textbf{all spanning trees}.
+If a matching is prescribed, take reciprocal parameters at its ends, with
+no other reciprocals. The support becomes exactly the spanning trees
+containing that matching. The values in (1) at reciprocal pairs need no
+limiting convention.
+
+\textbf{Proof.} Write $u=z+1/z$,
+$L_d(u)=(z^{-d}-z^d)/(z^{-1}-z)$ and $D_i(u)=1-\lambda_i u+\lambda_i^2$.
+The $L_d$ are monic of degree $d-1$ by their two-term recursion with
+$L_1=1,L_2=u$. Define polynomials $U_i=\lambda_i\prod_{k\ne i}D_k$.
+They have degree at most $m$. In their pairwise differences the degree
+$m$ term cancels, since its coefficient $(-1)^m\prod_k\lambda_k$ is
+independent of $i$. Direct expansion gives
+
+\[
+\begin{aligned}
+\sum_{d=1}^m K(i,j)_d L_d(u)
+ &= \frac{M_i(z)M_j(1/z)-M_j(z)M_i(1/z)}{z^{-1}-z}\\
+ &= (\lambda_j-\lambda_i)\prod_{k\ne i,j}D_k,\\
+U_j-U_i&=(1-\lambda_i\lambda_j)(\lambda_j-\lambda_i)
+            \prod_{k\ne i,j}D_k.
+\end{aligned}
+\]
+
+Take the $n$ by $n$ matrix $A$ with first column one, then the
+coefficients of $U_i$ at powers $0,\ldots,m-1$ in row $i$.
+Subtracting the common degree $m$ term has no effect on row differences.
+Passing from monomials to the $L_d$ on these differences has determinant
+one. Thus multiplying each row of $K_R$ by $1-\lambda_i\lambda_j$
+gives determinant $\tau(R)\det A$. Indeed the corresponding row of
+the product of the full incidence matrix with $A$ is the row difference,
+with zero first coordinate. Adjoining row zero of $A$ at the top
+produces the stated determinant.
+
+We have
+\[
+\det A=\Delta(\lambda)\prod_{i<j}(1-\lambda_i\lambda_j).
+\]
+Two rows agree both at equal parameters and at reciprocal parameters.
+These distinct irreducible factors have total degree $2m$ in each
+parameter. This is also an upper bound on the degree of the determinant
+in each parameter, since only $m$ entries outside the first column
+are multiplied. For the constant, the homogeneous part of least possible
+degree $d$ in the column for $u^{d-1}$ is
+$(-1)^{d-1}\lambda_i e_{d-1}(\lambda_{\ne i})$,
+where $e_s$ is the elementary symmetric polynomial. This equals
+$\lambda_i^d$ plus lower powers of $\lambda_i$ with coefficients independent
+of the row, by expanding the excluded variable. The determinant at total
+degree $1+\cdots+m$ is therefore $\Delta(\lambda)$. This proves the
+constant is one. Cancel the edge factors for a tree. For a nontree the
+determinant already vanishes generically. Both identities extend by
+polynomial equality. This proves (1).
+
+\section{Inverting the transform on a prescribed shape}
+
+Set $p_i=\prod_{j\ne i}(\lambda_i-\lambda_j)$. Evaluation at
+$1/\lambda_i$, or the polynomial identity after clearing powers, gives
+
+\[
+(M^{-1})_{ai}=\frac{\lambda_i^{m-a}}{p_i}.
+\]
+
+Here $0^0=1$. Fix an order and orientation of $E(T)$. Let $k$ assign
+an index $k(v,e)$ to every incidence of a vertex and an edge of $T$.
+Write $R(k)$ for the ordered list of pairs $(k(u,e),k(v,e))$ for
+$e=u\to v$. Retain exactly those assignments for which $R(k)$ is a tree.
+Define
+\[
+\beta_k=\tau(R(k))\Delta(\lambda)
+  \frac{\prod_{i<j,\ \{i,j\}\notin E(R(k))}(1-\lambda_i\lambda_j)}
+       {\prod_i p_i^{\deg_{R(k)}(i)}},\qquad
+b_v(k)=\prod_{e\ni v}\lambda_{k(v,e)} .
+\]
+
+Write $W_T(f)$ for $w$ evaluated on the ordered pairs of ranks given by
+a function $f$ on $V(T)$. Applying the inverse at every incidence and
+using multilinearity of the determinant yields
+
+\[
+W_T(f)=\sum_k\beta_k\prod_v b_v(k)^{m-f(v)}. \tag{2}
+\]
+
+This holds even on noninjective functions. To impose injectivity choose
+an order of $V(T)$ and independent variables $y_v$. Then
+
+\[
+\begin{aligned}
+G_T(y)
+&=\sum_{f\ \mathrm{bijective}}\mathrm{sgn}(m-f)\,W_T(f)
+       \prod_v y_v^{m-f(v)}\\
+&=\sum_k\beta_k\Delta\big((y_v b_v(k))_{v\in V(T)}\big). \end{aligned}\tag{3}
+\]
+
+In the first line the sign is that of the list of complementary ranks.
+The second is the expansion of a Vandermonde determinant with powers in
+increasing order. Distinct bijections in the first line have distinct
+monomials. Thus $T$ is graceful exactly when the right side is a nonzero
+polynomial. \textbf{Every} choice of distinct parameters gives the same
+polynomial, even one forcing an arbitrary matching in $R(k)$.
+A prescribed rank $m$ at a vertex $v$ can be imposed by taking the
+constant term in $y_v$. At $\lambda_i=0$ every flag assigned $i$ must
+then be at $v$ for a surviving term, by (2) and injectivity.
+
+There is an important distinction between (1) and (3). In (1) all
+edges of a particular tree in the transformed basis give a nonzero
+determinant at generic parameters. The inverse in (2) assigns a separate
+index at every edge end. All those indices at a given vertex contribute
+to \textbf{one} product $b_v(k)$. A proof of GTC needs to rule out cancellation
+in (3) for every $T$. Individual summands cannot do that.
+
+
+\section{A sum of squares using only trees with forced pairs}
+
+Set $\zeta=\exp(2\pi i/n)$ and $\lambda_j=\zeta^j$. Then $M_{ja}=\zeta^{ja}$
+since $\prod_j(1-\zeta^j z)=1-z^n$. The only trees needed now have
+\textbf{all} the pairs $\{j,n-j\}$ for $1\le j<n/2$. In particular the
+unpaired indices are zero and, at even order, $n/2$. Contracting the
+required pairs leaves a tree on $\lfloor n/2\rfloor+1$ vertices.
+The assignment of its expanded edges to $E(T)$ is still arbitrary.
+
+Define $S_v(k)=\sum_{e\ni v}k(v,e)$ modulo $n$. On a vector indexed by
+$V(T)$ write $\chi$ for its permutation sign if the entries are distinct
+residues, and zero otherwise. Use the representatives $0,\ldots,m$.
+Let $B_k=\det K_{R(k)}$, given by (1). For $s\in(\mathbb Z/n)^{V(T)}$ put
+\[
+A_T(s)=\sum_k B_k\,\chi(s-S(k)).
+\]
+The number $N_T$ of bijections giving graceful labels to the named
+vertices satisfies
+\[
+N_T=n^{-4m}\sum_s|A_T(s)|^2. \tag{4}
+\]
+In fact the inverse Fourier matrix has entries $n^{-1}\zeta^{-ai}$.
+Consequently
+\[
+ W_T(f)\Delta\big((\zeta^{-f(v)})_v\big)
+   =n^{-2m}\sum_s A_T(s)\zeta^{-s\cdot f}.
+\]
+Square the absolute values and sum over all functions $f$. On the left
+the determinant vanishes at repeated labels and has squared magnitude
+$n^n$ at each bijection by orthogonality. On the right each equal pair
+of frequencies contributes a factor $n^n$, with all unequal pairs
+vanishing. This proves (4).
+
+An equivalent target for the general conjecture is that for every tree
+at least one of these sums $A_T(s)$ is nonzero. Taking $s=0$ alone
+fails. For example, on the four-vertex path the four graceful orders
+in path order are $0312,2130,1203,3021$. With the edges oriented and
+listed along the path the products of vertex sign and signed length
+sign cancel in pairs. The zero frequency is their sum times a nonzero
+constant. The square sum retains all frequencies.
+
+\section{A signed degree formula}
+
+This gives the signed counting polynomial behind the
+ranked-degree condition of \cite{ranked}. For graceful trees
+on the ranks take the edges ordered by increasing length and oriented
+from lower to higher endpoint. Define
+\[
+P_m(x_0,\dots,x_m)=
+ \sum_{R\ \mathrm{graceful\ on\ ranks}}\tau(R)\prod_i x_i^{\deg_R(i)-1}.
+\]
+Take $x_j=0$ outside the rank interval. Then
+\[
+x_0 P_m=\det\left[x_{i-d}-x_{i+d}\right]_{1\le i,d\le m}. \tag{5}
+\]
+Multiply row $i$ by $x_i$. Each column is a sum of reduced incidence
+columns of length $d$, each weighted by the two endpoint variables.
+Expansion keeps only trees. Division gives (5).
+
+If $\sum_{i=0}^m x_i z^i=x_0\prod_{a=1}^m(1+r_a z)$, then
+\[
+ P_m=x_0^{m-1}\prod_{a<b}(1-r_a r_b). \tag{6}
+\]
+To see this, first set $x_0=1$, and denote the coefficient polynomial
+by $X(z)$. With row zero restored in (5), a vector of coefficients
+of $Y(z)$ annihilates all columns exactly when
+$Y(z)X(1/z)=Y(1/z)X(z)$, by subtracting coefficients at opposite
+powers. If $r_a r_b=1$, write $X=H(1+(r_a+r_b)z+z^2)$.
+Both $Y=X$ and $Y=zH$ satisfy the identity, and they are independent.
+The determinant vanishes. The indicated factors have total degree
+$m-1$ in each $r_a$, which bounds the degree in that parameter because
+$P_m$ has degree $m-1$ in the $x_i$. At all $r_a=0$ the determinant
+is one, proving the formula. Homogeneity restores $x_0$. In particular
+with $x_{-1}=x_{m+1}=0$ we have the exact recursion
+\[
+ P_{m+1}\big((x_i+r x_{i-1})_{i=0}^{m+1}\big)
+  =P_m(x_0,\ldots,x_m)\sum_{j=0}^m(-r)^j x_j . \tag{7}
+\]
+This follows by adjoining one factor $1+r z$.
+
+One can also derive (6) from (1). Set $x_i=M_{0i}$, and use the star
+from zero to $1,\ldots,m$ in that order. Each transformed row is
+the corresponding row of $M$ applied to the full columns in (5).
+The row from zero itself would vanish by skew symmetry. Inserting a
+first column supported at zero with entry one before applying $M$
+therefore gives $\det K_R=\det M\cdot P_m(x)$. The inverse formula in
+Section 2 gives $\det M=\Delta(\lambda)$ by a Vandermonde determinant. Thus
+(1) yields (6) with $r_i=-\lambda_i$ for $1\le i\le m$.
+
+The degrees alone cannot settle the shape question. Even in order seven,
+the tree with three arms of length two has no ranked degree profile
+exclusive to its shape among graceful trees. The signed coefficient
+of a profile can also vanish despite actual realizations, starting
+at seven with degrees $(3,1,2,1,2,1,2)$.
+
+
+\section{Joint degrees at zero and the maximum}
+Let $r=\lfloor m/2\rfloor$ and $s=\lfloor(m-1)/2\rfloor$.
+\begin{theorem}
+The signed enumerator satisfies
+\[
+ P_m(a,1,\ldots,1,b)=(a-b)^r(a+b-1)^s. \tag{8}
+\]
+Consequently the number of trees on the ranks with distinct lengths and degrees $i+1,j+1$ at $0,m$, respectively, is odd exactly when
+\[
+ r\le i+j\le m-1,\qquad
+ \binom{s}{i+j-r}\binom{i+j}{i}\text{ is odd}.
+\]
+\end{theorem}
+\begin{proof}
+Put $X(z)=a+z+\cdots+z^{m-1}+bz^m$, with no interior terms when $m=1$. At $a=b$ it is reciprocal. For generic $a=b$ its roots are simple, as witnessed by $a=b=1$. Apart from the forced root $-1$ in odd degree, they occur in $r$ distinct inverse pairs. At $a+b=1$, every nonidentity $m$th root of unity is a root of $X$. They include $s$ distinct inverse pairs after omitting any self-inverse root. For $m=1$ the result follows directly, so assume $m\ge2$.
+
+Work over the rational function field in $a$ on either line. Each distinct inverse pair gives a monic quadratic divisor $Q=z^2+cz+1$ of $X$ over a splitting field. As in the proof of (6), the coefficients of $zX/Q$ annihilate the columns in (5), even with row zero deleted, since the constant coefficient vanishes. These vectors are independent. Indeed, divide a relation by $zX$, multiply by the product of the distinct quadratics and evaluate at a root of each in turn. No two share a root.
+
+If there are $q$ such pairs, the matrix in (5) at the given line therefore has rank at most $m-q$, also over the original function field by invariance of rank. Write it at variable $b$ as its value on the line plus the deviation in $b$ times a fixed matrix. In the column expansion of its determinant, every term using fewer than $q$ deviation columns vanishes. Since $x_0=a$ is independent of $b$, the corresponding monic linear factor in $b$ divides $P_m$ at least $q$ times, also over the polynomial ring by monic division. Thus the two relatively prime factors in (8) divide the left side with the displayed multiplicities. Their degrees add to $m-1$, the degree bound. The coefficient of $a^{m-1}$ is one, from the star centered at zero with identity reduced incidence matrix. This fixes the constant, also for $m=1$.
+
+Over the field of two elements incidence signs disappear and the right side is $(a+b)^r(1+a+b)^s$. Extract the homogeneous part of degree $i+j$ and then the coefficient of $a^i b^j$.
+\end{proof}
+For instance, on five ranks the polynomial modulo two is $(a+b)^2(1+a+b)$. The counts for degrees $(3,1)$ and $(1,3)$ are odd, and the count for $(2,2)$ is even. This parity statement combines different shapes and cannot certify a specified shape.
+
+\section{Checks}
+The accompanying program uses prime-field arithmetic. It checks (1) on 57,501 simple edge sets through order seven, 54,595 tests of trees with reciprocal parameters and 1,152 additional lists through order 25. For the inverse it tests 1,086 functions and compares the Fourier count with direct enumeration on the seven shapes of orders two through five, with 90 graceful bijections in total. The two conjugate evaluations use inverse primitive roots and the direct counts are smaller than the modulus. These are modular consistency checks.
+For (8) the checker sums integer signs by the two degrees over all 4,995 graceful trees on ranks through order nine and compares every coefficient with the product expansion. It also checks the determinant specialization at six inputs for each order through 28.
+\begin{thebibliography}{9}
+\bibitem{anick} D. Anick, \emph{Counting graceful labelings of trees: A theoretical and empirical study}, \href{https://doi.org/10.1016/j.dam.2015.05.031}{Discrete Applied Mathematics 198 (2016), 65--81}.
+\bibitem{gw} E. K. Gnang and I. Wass, \emph{Growing Graceful and Harmonious Trees}, \href{https://arxiv.org/abs/1808.05551}{arXiv:1808.05551}.
+\bibitem{ranked} A. Younso (project director), \emph{A ranked-degree obstruction to graceful leaf insertion}, \href{https://hexagonmath.org/2612.01473}{Hexagon 2612.01473}, 2026.
+\end{thebibliography}
+
+\paragraph{Contributions and research support.}
+Akram Younso directed the project and serves as contact. AI agents developed the proofs, wrote the manuscript and ran the finite checks. The two-variable specialization and the parity test follow from the signed degree formula. No human verification or formal proof is claimed.
+We welcome support from AI research laboratories for model access and computing time to extend these checks and formalize the results.
+\end{document}
